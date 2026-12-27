@@ -1,13 +1,42 @@
 #include "Graph.hpp"
 #include <iostream>
 
-bool Graph::addNode(int /*number*/) {
+bool Graph::addNode(int number) {
     // TODO: first node becomes start_; reject duplicates.
+    if(start_==nullptr) {
+        Node* start=new Node(number);
+        start_=start;
+        nodes_.insert(start);
+        return true;
+    }
+    else if(nodes_.find(number)==nullptr) {
+        Node* NewNode=new Node(number);
+        nodes_.insert(NewNode);
+        return true;
+    }
     return false;
 }
 
-bool Graph::addEdge(int /*a*/, int /*b*/, int /*cost*/) {
+bool Graph::addEdge(int a, int b, int cost) {
     // TODO: validate input; store in both directions.
+    if(a==b) return false;
+    Node* first=nodes_.find(a);
+    Node* second=nodes_.find(b);
+    if(first!=nullptr && second!=nullptr && cost>=0) {
+        auto* cur=first->edges.head();
+        while (cur!=nullptr)
+        {
+            if(cur->value.target==second) {
+                return false;
+            }
+            cur=cur->next;
+        }
+        Edge a_to_b={second,cost};
+        Edge b_to_a={first,cost};
+        first->edges.pushBack(a_to_b);
+        second->edges.pushBack(b_to_a);
+        return true;
+    }
     return false;
 }
 
@@ -26,9 +55,11 @@ bool Graph::openEdge(int /*a*/, int /*b*/) {
     return false;
 }
 
-bool Graph::hasNode(int /*number*/) const {
+bool Graph::hasNode(int number) const {
     // TODO
-    return false;
+    if(nodes_.find(number)==nullptr)
+        return false;
+    return true;
 }
 
 void Graph::printDfsOrder() {
