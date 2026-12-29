@@ -2,8 +2,10 @@
 #define GRAPH_HPP
 
 #include "HashTable.hpp"
+#include <utility>
 
 // Mutators return false on invalid input and leave the graph unchanged.
+
 class Graph {
 public:
     bool addNode(int number);
@@ -23,6 +25,7 @@ public:
 
 private:
     HashTable nodes_;
+    DynamicList<int> nodes_data;
     Node* start_ = nullptr;
 
     double alpha_ = 1.0;     // 1.0 = fair mode
@@ -32,8 +35,10 @@ private:
 
     void dfs(Node* node);
     void invalidateDijkstraCache();
-    void ResetVisited(Node* node);
-    int Dijkstra(int n, Node* node);
+    void ResetVisited();
+    void Dijkstra(int n);
+    int FindMin();
+    void FindBestCafes(const DynamicList<std::pair<int,double>>& Score);
 
 // TODO: private helpers (visited reset, distance computation).
 };

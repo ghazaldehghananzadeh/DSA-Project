@@ -19,6 +19,7 @@ struct DijkstraResult {
 struct Node {
     int number;
     bool visited = false;
+    int distance;
     DynamicList<Edge> edges;
 
     // Cached distances from this node; valid only if

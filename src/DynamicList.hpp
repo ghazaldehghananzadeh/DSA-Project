@@ -20,6 +20,7 @@ public:
     bool isEmpty() const;
     Item* head() const;
     void clear();
+    Item* RemoveFirst();  
 
     template <typename Pred>
     bool removeFirstIf(Pred pred);
@@ -46,6 +47,14 @@ void DynamicList<T>::pushBack(const T& value) {
         tail_ = newItem;
     }
     ++size_;
+}
+
+template <typename T>
+typename DynamicList<T>::Item* DynamicList<T>::RemoveFirst() {
+    Item* ans=this->head_;
+    this->head_=this->head_->next;
+    this->size_--;
+    return ans;
 }
 
 template <typename T>
