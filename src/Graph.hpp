@@ -32,6 +32,8 @@ private:
 
     void dfs(Node* node);
     void invalidateDijkstraCache();
+    void ResetVisited(Node* node);
+    int Dijkstra(int n, Node* node);
 
 // TODO: private helpers (visited reset, distance computation).
 };
