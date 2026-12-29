@@ -74,10 +74,15 @@ void Graph::printFairMeetingNodes(const DynamicList<int>& /*participants*/) {
 
 void Graph::setFairMode() {
     // TODO
+    this->alpha_=1;
 }
 
-bool Graph::setWeightedMode(double /*alpha*/) {
+bool Graph::setWeightedMode(double alpha) {
     // TODO: alpha must be in [0, 1].
+    if(alpha>=0 && alpha<=1) {
+        this->alpha_=alpha;
+        return true;
+    }
     return false;
 }
 
