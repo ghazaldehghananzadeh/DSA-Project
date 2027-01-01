@@ -15,23 +15,46 @@
 //
 // Do not print prompt characters.
 
+int fail(const std::string& message) {
+    std::cerr << "Error: " << message << std::endl;
+    return 1;
+}
+
+bool restOfLineIsBlank() {
+    std::string rest;
+    std::getline(std::cin, rest);
+    return rest.find_first_not_of(" \t\r") == std::string::npos;
+}
+
+
 int main() {
     int nodeCount = 0;
     int edgeCount = 0;
-    std::cin >> nodeCount >> edgeCount;
+    if (!(std::cin >> nodeCount >> edgeCount) || nodeCount < 0 || edgeCount < 0
+        || !restOfLineIsBlank()) {
+        return fail("invalid node/edge count");
+    }
 
     Graph graph;
 
     for (int i = 0; i < nodeCount; ++i) {
         int number;
-        std::cin >> number;
-        graph.addNode(number);
+        if (!(std::cin >> number) || !graph.addNode(number)) {
+            return fail("invalid or duplicate node number");
+        }
     }
+    if (nodeCount > 0 && !restOfLineIsBlank()) {
+        return fail("extra data after node numbers");
+    }
+
     for (int i = 0; i < edgeCount; ++i) {
         int a, b, cost;
-        std::cin >> a >> b >> cost;
-        graph.addEdge(a, b, cost);
+        if (!(std::cin >> a >> b >> cost) || !restOfLineIsBlank()
+            || !graph.addEdge(a, b, cost)) {
+            return fail("invalid street");
+        }
     }
+
 
     // TODO: participant list (DynamicList<int>).
 
