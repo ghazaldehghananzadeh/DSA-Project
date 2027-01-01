@@ -64,6 +64,7 @@ int main() {
         }
     }
 
+    DynamicList<int> participants;
 
     std::string text;
     while (std::getline(std::cin, text)) {
@@ -83,7 +84,17 @@ int main() {
                 printError("usage: join|left <node>");
                 continue;
             }
-            //TODO
+            if (command == "join") {
+                if (!graph.hasNode(node)) {
+                    printError("unknown node");
+                    continue;
+                }
+                participants.pushBack(node);
+            } else if (!participants.removeFirstIf([node](int start) { return start == node; })) {
+                printError("nobody started at this node");
+                continue;
+            }
+            graph.printFairMeetingNodes(participants);
         } else if (command == "update" || command == "add") {
             int u, v, cost;
             if (!(line >> u >> v >> cost) || !noMoreArgs(line)) {
